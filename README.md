@@ -14,7 +14,9 @@ uv run batch_delete.py --dry-run
 uv run batch_delete.py
 ```
 
-Use ↑/↓ to move, Space to check or uncheck a repository, and Enter to review the selection. Every checkbox starts unchecked. Type the displayed `DELETE N` phrase to start deleting. Press Enter at the confirmation prompt or Ctrl+C in the picker to cancel. The dry run ends after showing the selection.
+Use ↑/↓ to move, Space to check or uncheck a repository, and Enter to review the selection. Type the displayed `DELETE N` phrase to start deleting. If you type a different phrase, you can try again with the same selection. Press Enter on an empty confirmation prompt or Ctrl+C in the picker to cancel.
+
+Pressing Enter in the picker saves your choices per account in the local `.repo-selections/` directory, including during a dry run. Reopening the tool prechecks saved repositories in the current list. A filter or listing limit can hide saved choices, and the confirmation covers the repositories shown on the review screen. To clear a saved choice, uncheck it and press Enter. A completed batch clears the repositories that `gh` reports as deleted.
 
 The list comes from `gh repo list <account> -L <limit> --json ...`. It fetches up to 100 repositories by default. Use `--limit` to change that cap and `--filter` to match a substring in the fetched names, ignoring case. [GitHub CLI repository list](https://cli.github.com/manual/gh_repo_list)
 
